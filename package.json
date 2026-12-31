@@ -33,7 +33,12 @@
       "type": "object",
       "title": "complete-statement",
       "properties": {
-        "complete-statement": {
+        "complete-statement.insertNewline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Insert a new line after completing a statement with a semicolon."
+        },
+        "complete-statement.allman": {
           "type": "boolean",
           "default": false,
           "description": "Allman style (beginning brace on its own line)."
