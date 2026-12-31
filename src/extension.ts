@@ -87,6 +87,12 @@ function complete_statement(
       textEditorEdit.insert(current_line.range.end, ';');
     }
 
+    // With the legacy "complete-statement": false, get('insertNewline') can
+    // return the parent boolean even when the new option was never set.
+    if (vscode.workspace.getConfiguration('complete-statement').insertNewline === false) {
+      return;
+    }
+
     textEditorEdit.insert(current_line.range.end, '\n' + less_indent_spaces);
     // If the cursor is currently at the end of the line,
     // vscode will move it to the end of the next line after insertion.

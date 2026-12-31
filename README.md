@@ -79,6 +79,21 @@ not single statement since it will append a semicolon (`;`) at the end.
 
 ## Configuration
 
+By default, completing a statement inserts a newline and moves the cursor down.
+To add the semicolon and stay on the current line, set `complete-statement.insertNewline` to `false` in `settings.json`.
+
+```json
+{
+  "complete-statement.insertNewline": false
+}
+```
+
+This also keeps the cursor on the current line if it already ends with `;`.
+The option only affects ordinary statements. Block completion is unchanged.
+
+If you have an old `"complete-statement"` boolean in `settings.json`, rename it
+to `"complete-statement.allman"` so VS Code can read the individual options.
+
 By default, complete-statement uses Java style (beginning brace on same line).
 To use Allman style (beginning brace on its own line),
 add the following line in settings:

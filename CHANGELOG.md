@@ -1,5 +1,10 @@
 # Change Log
 
+## Unreleased
+
+- Add `complete-statement.insertNewline` to keep the cursor on the current line when set to `false`.
+- Register the existing `complete-statement.allman` setting under its documented name.
+
 ## 0.4.0
 
 - Fix an issue that complete statement will move down one extra line when the cursor is at the end of the line.
